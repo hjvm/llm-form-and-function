@@ -74,3 +74,7 @@ Sessions kept by the child's age in the file name (YYMMDD). Paper test (own per-
 
 - The age filter does not remove the children's over-overlap (+.067 from 2;0, +.054 for 2;0–3;0; all five children above prediction), in line with the Manchester-like resampling in PROVIDENCE_AUDIT.md §6 (+.055, fails in 20 of 20 draws).
 - **New: the Providence mothers fail once restricted to the same sessions** (+.051 from 2;0, every mother above prediction), although they pass on all their sessions. Their S drops from 5–16k to 3–11k. Not yet explained; it means the Providence over-overlap is not specific to the children within these restricted windows.
+
+## Providence capped to the Manchester age range (Dec 1)
+
+The paper's Manchester inventory spans 1;8.22 (Carl) to 3;0.10 (Nicole) by file-name age. Providence capped at 3;0.10, from 2;0 (paper test, own bias): children +.056, p .014, BF01 0.18, 5/5 over; mothers +.054, p < .001, BF01 0.01, 5/5 over. With Manchester's full span (1;8.22–3;0.10): children +.055, p .010, BF01 0.14; mothers +.040, p < .001, BF01 0.02. Per-speaker rows: `results/fixed_bias/providence_manchester_window.csv` (`scripts/fixed_bias/providence_manchester_window.py`).
