@@ -58,3 +58,19 @@ With the true b plugged in (instead of the estimate) the offset does not go to z
 The per-noun bias is not a corpus constant: it falls steadily with sample size, because in a small sample many nouns appear once or twice and trivially take one determiner. COCA in aggregate gives about .75, not .82; COCA gives .82 only for samples of about 7–10 thousand D×N tokens, which is the size of a Manchester mother's sample (Anne's mother: 6,140). So .82 is plausibly a bias measured on a sample of that size (Yang's Anne's-mother value is exactly .822), not an aggregate-COCA value. I could not find the original COCA computation; if it exists, it was on a smaller subset or a different bias definition.
 
 This dependence on S is also why a fixed b cannot be neutral: the right b for a speaker depends on their S, and the per-speaker estimate tracks that automatically (with the small upward bias the null simulation shows).
+
+## Providence from 2;0 (Dec 1, follow-up)
+
+Sessions kept by the child's age in the file name (YYMMDD). Paper test (own per-noun bias), fixed .82 alongside. Script: `scripts/fixed_bias/providence_age_filter.py`; CSV: `results/fixed_bias/providence_age_filter.csv`.
+
+| Window | Speaker | Empirical | Own bias: predicted, gap, p, BF01 | Fixed .82: gap, p, BF01 | Over |
+|---|---|---|---|---|---|
+| All ages | children | .303 | .240, +.063, p .004, 0.08 | +.068, p .002, 0.04 | 5/5 |
+| | mothers | .359 | .366, −.008, p .57, 2.16 | +.016, p .04, 0.36 | 2/5 |
+| ≥ 2;0 | children | .290 | .222, +.067, p .005, 0.09 | +.068, p .006, 0.09 | 5/5 |
+| | mothers | .328 | .277, +.051, p < .001, 0.00 | +.057, p .004, 0.07 | 5/5 |
+| 2;0–3;0 | children | .261 | .207, +.054, p .026, 0.28 | +.048, p .059, 0.51 | 5/5 |
+| | mothers | .317 | .264, +.053, p < .001, 0.01 | +.057, p .004, 0.08 | 5/5 |
+
+- The age filter does not remove the children's over-overlap (+.067 from 2;0, +.054 for 2;0–3;0; all five children above prediction), in line with the Manchester-like resampling in PROVIDENCE_AUDIT.md §6 (+.055, fails in 20 of 20 draws).
+- **New: the Providence mothers fail once restricted to the same sessions** (+.051 from 2;0, every mother above prediction), although they pass on all their sessions. Their S drops from 5–16k to 3–11k. Not yet explained; it means the Providence over-overlap is not specific to the children within these restricted windows.
