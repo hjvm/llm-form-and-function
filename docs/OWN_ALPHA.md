@@ -35,3 +35,22 @@ Script `scripts/own_alpha/own_alpha_dxn.py`; CSVs `results/own_alpha/` (`tests.c
 - **OLS α**: the children pass in both corpora (Manchester p .59, Providence p .07 all ages, .34 for 2;0–3;0.10), the fair and 0.82 coins fail, but **every group of mothers fails** (over-overlap, p ≤ .008), and the noun-level coin and AO-CHILDES 5-gram pass. Model passes are about the same as with α = 1 (29 vs 30).
 - **C_own_bias** (observed counts, no Zipf): children fail by under-overlap; the constant coins match it by construction (their overlap *is* this quantity), so it cannot fail a constant coin.
 - The outcome depends on how α is fitted (MLE .71–.77 vs OLS .86–1.13 for the same data). No variant passes children and mothers in both corpora while failing all the coins.
+
+## Corrected version of the repo's fitted-slope prediction (Dec 2)
+
+`overlap_list_v2.all_overlap_stats` has a commented-out `average_expected_overlap(N, S, a=a, b=b)` with `a = zipfian_fit(...)`, the OLS log-log slope, which is negative; passed as is, it inverts Zipf. The corrected version is α = −slope with each speaker's own empirical bias, i.e. `pred_ols` above. `scripts/own_alpha/ols_alpha_report.py` adds Yang's 6 and Lara (all 24 children/mothers) and the per-model changes (`results/own_alpha/models_ols_vs_paper.csv`).
+
+| Group | α (mean) | Paper (α = 1): pred, p, BF01 | Fitted α: pred, p, BF01 | Over |
+|---|---|---|---|---|
+| Manchester children | .93 | .251, .66, 3.18 | .253, .59, 3.05 | 6/12 |
+| Manchester mothers | 1.10 | .328, .16, 1.41 | .262, <.001, 0.01 | 12/12 |
+| Providence children, all ages | .91 | .240, .004, 0.08 | .275, .067, 0.55 | 4/5 |
+| Providence mothers, all ages | 1.13 | .366, .57, 2.16 | .262, .008, 0.13 | 5/5 |
+| Providence children, 2;0–3;0.10 | .86 | .207, .014, 0.18 | .253, .34, 1.63 | 3/5 |
+| Providence mothers, 2;0–3;0.10 | 1.00 | .265, <.001, 0.01 | .264, .008, 0.13 | 5/5 |
+| Yang's 6 children | 1.01 | .311, .35, 1.78 | .278, .097, 0.77 | 4/6 |
+| Yang's 6 mothers | .99 | .281, .45, 2.06 | .247, .10, 0.80 | 5/6 |
+| All 24 children | .95 | .268, .056, 0.84 | .265, .015, 0.28 | 15/24 |
+| All 24 mothers | 1.08 | .327, .37, 3.19 | .257, <.001, 0.00 | 23/24 |
+
+Models (child sites): 30 → 29 pass (BF01 > 1: 20 → 19); 24 pass under both; gain baby-llama-58m, opt-125m-strict-2023, opt-125m-strict-small-2023, babylm-baseline-100m-gpt-bert-masked-focus, babylm-baseline-100m-gpt-bert-mixed [mlm]; lose ltgbert-100m-2024, roberta-base-100M-1, -100M-2, roberta-base-1B-1, -1B-3, roberta-large.
