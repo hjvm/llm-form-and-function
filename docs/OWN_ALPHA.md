@@ -75,3 +75,21 @@ Overlap contributed by each rank band (share of all N types; empirical / α = 1 
 - An α above 1 piles tokens on the top nouns (fitted top-10 share .49 vs .18 observed), starving the mid ranks (51–200) and the tail, where most overlap is. The prediction drops from .328 to .261 and the mothers over-overlap. With α = 1, under-prediction at ranks 51–200 and over-prediction past 200 roughly cancel. For children, α < 1 moves the prediction the other way, which is why they pass.
 
 Models (Manchester, 49): child sites α = 1: 30 pass, fitted: 29. Mother sites α = 1: **41** pass (BF01 > 1: 38), fitted: **0** (0). Passing at both: 27 → 0.
+
+## Mothers without their repetitions of the child (Dec 2)
+
+`scripts/own_alpha/mother_repeats.py` (needs the raw CHAT files) → `results/own_alpha/mother_repeats_{tests,per_speaker}.csv`. Verbatim: the mother's utterance (lower case, punctuation removed) equals a child utterance among the K preceding utterances of the session (any speaker counts as intervening). Echo (looser): the mother's det+noun pair occurs in a child utterance among the K preceding utterances. Own empirical bias; gap, p.
+
+| Mothers | Removed | α = 1 | Fitted α |
+|---|---|---|---|
+| Manchester, none removed | 0 | −.022, .16 | +.045, <.001 |
+| verbatim, K = 1 / 3 | 1.1% / 1.3% | −.019, .20 / −.020, .19 | +.045, <.001 / +.044, <.001 |
+| echo, K = 1 / 3 | 4.9% / 7.4% | −.015, .30 / −.011, .42 | +.043, .001 / +.041, .001 |
+| Providence all ages, none | 0 | −.008, .57 | +.097, .008 |
+| verbatim, K = 1 / 3 | 0.9% / 1.1% | −.006, .63 / −.006, .62 | +.096, .009 / +.096, .009 |
+| echo, K = 1 / 3 | 5.1% / 6.9% | −.001, .91 / +.002, .89 | +.092, .008 / +.092, .008 |
+| Providence 2;0–3;0.10, none | 0 | +.054, <.001 | +.054, .008 |
+| verbatim, K = 1 / 3 | 1.2% / 1.3% | +.055, <.001 / +.055, <.001 | +.054, .009 / +.054, .009 |
+| echo, K = 1 / 3 | 6.7% / 9.0% | +.057, <.001 / +.060, <.001 | +.050, .007 / +.050, .008 |
+
+Repetitions are 1% of the mothers' tokens (5–9% with the looser echo definition) and change no pass/fail result.
