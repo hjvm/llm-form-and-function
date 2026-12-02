@@ -54,3 +54,24 @@ Script `scripts/own_alpha/own_alpha_dxn.py`; CSVs `results/own_alpha/` (`tests.c
 | All 24 mothers | 1.08 | .327, .37, 3.19 | .257, <.001, 0.00 | 23/24 |
 
 Models (child sites): 30 → 29 pass (BF01 > 1: 20 → 19); 24 pass under both; gain baby-llama-58m, opt-125m-strict-2023, opt-125m-strict-small-2023, babylm-baseline-100m-gpt-bert-masked-focus, babylm-baseline-100m-gpt-bert-mixed [mlm]; lose ltgbert-100m-2024, roberta-base-100M-1, -100M-2, roberta-base-1B-1, -1B-3, roberta-large.
+
+## Why the mothers fail under the fitted exponent; models at mother sites (Dec 2)
+
+`scripts/own_alpha/mothers_diagnosis.py` → `results/own_alpha/mothers_diagnosis.csv`, `models_child_and_mother_sites.csv` (Manchester).
+
+| Manchester (means) | N | S | α (OLS) | slope, ranks 1–50 | slope, ranks 51+ | top-10 share: observed / α = 1 / fitted α |
+|---|---|---|---|---|---|---|
+| Children | 339 | 1,597 | .93 | .56 | 1.15 | .24 / .46 / .41 |
+| Mothers | 728 | 4,665 | 1.10 | .52 | 1.36 | .18 / .41 / .49 |
+
+Overlap contributed by each rank band (share of all N types; empirical / α = 1 / fitted α):
+
+| | Ranks 1–10 | 11–50 | 51–200 | 201+ | Total |
+|---|---|---|---|---|---|
+| Children | .027 / .031 / .030 | .082 / .078 / .080 | .141 / .104 / .109 | .009 / .039 / .034 | .259 / .251 / .253 |
+| Mothers | .013 / .014 / .014 | .047 / .055 / .054 | .142 / .129 / .111 | .105 / .130 / .082 | .307 / .328 / .261 |
+
+- Rank–frequency is not a power law: it is concave on log-log, flat at the head (slope ~.5 over the top 50) and steep in the tail (1.15 children, 1.36 mothers). OLS weights every rank equally, so the hundreds of tail ranks set α. Mothers have twice as many types and a steeper tail, so their α is above 1.
+- An α above 1 piles tokens on the top nouns (fitted top-10 share .49 vs .18 observed), starving the mid ranks (51–200) and the tail, where most overlap is. The prediction drops from .328 to .261 and the mothers over-overlap. With α = 1, under-prediction at ranks 51–200 and over-prediction past 200 roughly cancel. For children, α < 1 moves the prediction the other way, which is why they pass.
+
+Models (Manchester, 49): child sites α = 1: 30 pass, fitted: 29. Mother sites α = 1: **41** pass (BF01 > 1: 38), fitted: **0** (0). Passing at both: 27 → 0.
