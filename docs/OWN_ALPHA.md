@@ -93,3 +93,18 @@ Models (Manchester, 49): child sites α = 1: 30 pass, fitted: 29. Mother sites �
 | echo, K = 1 / 3 | 6.7% / 9.0% | +.057, <.001 / +.060, <.001 | +.050, .007 / +.050, .008 |
 
 Repetitions are 1% of the mothers' tokens (5–9% with the looser echo definition) and change no pass/fail result.
+
+## Brown Corpus (Yang 2013) and the Brown CHILDES families (Dec 2)
+
+**How Yang (2013) used "Brown".** In the PNAS paper the Brown Corpus is Kučera & Francis (1967), "a collection of English print materials" (p. 6324), evaluated as one sample alongside nine child samples "for which the writers' grammatical competence is not in doubt" (p. 6325). Pairs are "automatically extracted" (p. 6325); details are in the SI, which I could not retrieve (PNAS and the author's site refuse automated download). The expected value uses determiner probabilities d_i (p. 6325, Eq. for E_r), not a per-noun bias; the audit (PROVIDENCE_AUDIT.md §3) found his expected values correspond to b ≈ 2/3. Roger Brown's CHILDES children (Adam, Eve, Sarah) are among the child samples (Yang 2011 Table 1), children only.
+
+**Brown written corpus** (`data/brown`, tagged Form C; a/an/the tagged `at` + singular `nn`; `scripts/own_alpha/brown.py` → `results/own_alpha/brown_written.csv`):
+
+| Extraction | S | N | Own bias | α (OLS) | Empirical | α = 1, own b | Fitted α, own b | b = 2/3 | b = .82 |
+|---|---|---|---|---|---|---|---|---|---|
+| Adjacent | 46,977 | 7,447 | .803 | 1.10 | .334 | .270 | .198 | .339 | .258 |
+| ≤ 1 adjective between | 60,277 | 8,418 | .765 | 1.14 | .368 | .323 | .202 | .371 | .282 |
+
+Across the 15 genres as samples (adjacent): α = 1 +.068, p < .001, 15/15 over; fitted α +.017, p < .001, 15/15; b = 2/3 −.004, p .38, BF01 2.69; b = .82 +.039, p < .001.
+
+**Brown CHILDES** (Adam, Eve, Sarah; Yang's age windows; own bias; `results/own_alpha/brown_childes.csv`): children α = 1 +.039, p .030 (3/3 over); fitted +.037, p .33. Mothers α = 1 +.038, p .19; fitted +.047, p .15. Yang's 6 children: α = 1 p .33, fitted p .11; mothers p .47 and .11.
