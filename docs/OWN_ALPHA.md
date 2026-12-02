@@ -108,3 +108,17 @@ Repetitions are 1% of the mothers' tokens (5–9% with the looser echo definitio
 Across the 15 genres as samples (adjacent): α = 1 +.068, p < .001, 15/15 over; fitted α +.017, p < .001, 15/15; b = 2/3 −.004, p .38, BF01 2.69; b = .82 +.039, p < .001.
 
 **Brown CHILDES** (Adam, Eve, Sarah; Yang's age windows; own bias; `results/own_alpha/brown_childes.csv`): children α = 1 +.039, p .030 (3/3 over); fitted +.037, p .33. Mothers α = 1 +.038, p .19; fitted +.047, p .15. Yang's 6 children: α = 1 p .33, fitted p .11; mothers p .47 and .11.
+
+### Yang (2013) SI and the Brown chunk (Dec 2)
+
+The SI (in the user's copy `~/Documents/MIT/Literature/yang_ontogeny_phylogeny_language.pdf`, pp. 5–6) says: children Adam, Eve, Naomi, Nina, Peter, Sarah, tagged with a POS tagger; "The Brown Corpus is publicly available with words already annotated with POSs. All determiner-noun pairs are extracted from the tagged word sequences in which the first word is a determiner ("a" or "the") and the second word is tagged as a singular noun" (SI p. 1). Table S1 (SI p. 2) gives Brown as one sample: S 20,650, N 4,664, theoretical 26.5%, empirical 25.2% (b = .665 reproduces 26.5%). It does not mention chunks, but the whole tagged corpus has 45,202 such pairs; **the first 20,650 pairs in file order (ca01–cg49, genres A–G) give N 4,674, empirical .261, b = 2/3 prediction .264**, so his sample matches the first consecutive 20,650 pairs.
+
+`scripts/own_alpha/brown_chunks.py` → `results/own_alpha/brown_chunks.csv` (a/the + `nn`, no "an"):
+
+| Sample | S | N | Own bias | α (OLS) | Empirical | α = 1, own b | Fitted α, own b | b = 2/3 |
+|---|---|---|---|---|---|---|---|---|
+| First 20,650 pairs (Yang's sample) | 20,650 | 4,674 | .831 | .97 | .261 | .193 | .210 | .264 |
+| Second 20,650 pairs | 20,650 | 4,515 | .851 | .98 | .251 | .185 | .193 | .273 |
+| Whole corpus | 45,202 | 7,203 | .822 | 1.10 | .292 | .256 | .190 | .339 |
+
+22 consecutive chunks of 2,000 pairs: α = 1 +.052, p < .001 (22/22 over); fitted +.005, p < .001 (17/22); b = 2/3 −.027, p < .001 (0/22).
